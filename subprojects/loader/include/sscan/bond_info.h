@@ -6,13 +6,13 @@
 
 class BondInfo {
     public:
-        const std::string isin;
-        const boost::uuids::uuid uid;
-        const std::string name;
-        const long accured_interest;
-        const long nominal;
-        const long cash_flow;
-        const int dtm;
+        std::string isin;
+        boost::uuids::uuid uid;
+        std::string name;
+        long accured_interest;
+        long nominal;
+        long cash_flow;
+        int dtm;
 };
 
 #endif // SECURITIES_SCANNER_BOND_INFO_H

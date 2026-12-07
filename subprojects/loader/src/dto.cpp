@@ -140,6 +140,10 @@ CouponsResponse parse<CouponsResponse>(const std::string& json_str) {
     auto coupons = std::vector<Coupon> {};
     auto events = json["events"];
     for (auto& event : events) {
+        if (!event.isMember("fixDate")) {
+            continue;
+        }
+
         auto coupon_date = parse_iso_8601(event["fixDate"].asString());
 
         auto value = event["payOneBond"];

@@ -34,7 +34,23 @@ std::vector<BondInfo> BondsLoader::load() {
                 continue;
             }
 
-            auto bond = load_bond(isin);
+            std::optional<BondInfo> bond;
+            int tries = 0;
+            while (true) {
+                try {
+                    bond = load_bond(isin);
+                    break;
+                } catch (const std::exception& ex) {
+                    tries++;
+                    if (tries > 3) {
+                        BOOST_LOG_TRIVIAL(error) << "Load bond retries exceeded";
+                        throw;
+                    } else {
+                        BOOST_LOG_TRIVIAL(error) << "Retrying, attempt " << tries;
+                    }
+                }
+            }
+            
             if (!bond.has_value()) {
                 continue;
             }
